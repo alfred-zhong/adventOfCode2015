@@ -1,5 +1,7 @@
 import sys
 
+register = sys.argv[2] if len(sys.argv) > 2 else "b"
+
 with open(sys.argv[1]) as f:
     program = [line.strip().replace(",", "").split() for line in f if line.strip()]
 
@@ -27,4 +29,4 @@ while pointer < len(program):
             continue
     pointer += 1
 
-print(registers["b"])
+print(registers[register])

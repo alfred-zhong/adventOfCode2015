@@ -4,6 +4,8 @@ import sys
 with open(sys.argv[1]) as f:
     lines = f.read().strip().splitlines()
 
+seconds = int(sys.argv[2]) if len(sys.argv) > 2 else 2503
+
 reindeer = []
 for line in lines:
     m = re.match(
@@ -15,7 +17,7 @@ for line in lines:
 
 print(
     max(
-        speed * (fly * (2503 // (fly + rest)) + min(fly, 2503 % (fly + rest)))
+        speed * (fly * (seconds // (fly + rest)) + min(fly, seconds % (fly + rest)))
         for speed, fly, rest in reindeer
     )
 )

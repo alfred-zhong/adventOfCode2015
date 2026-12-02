@@ -13,9 +13,11 @@ for line in lines:
     name, speed, fly, rest = m.groups()
     reindeer.append((int(speed), int(fly), int(rest)))
 
+seconds = int(sys.argv[2]) if len(sys.argv) > 2 else 2503
+
 distance = [0] * len(reindeer)
 points = [0] * len(reindeer)
-for second in range(2503):
+for second in range(seconds):
     for i, (speed, fly, rest) in enumerate(reindeer):
         if second % (fly + rest) < fly:
             distance[i] += speed

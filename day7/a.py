@@ -4,6 +4,8 @@ from functools import cache
 with open(sys.argv[1]) as f:
     instructions = f.read().strip().splitlines()
 
+wire = sys.argv[2] if len(sys.argv) > 2 else "a"
+
 circuit = {}
 for line in instructions:
     source, target = line.split(" -> ")
@@ -29,4 +31,4 @@ def signal(wire):
     return signal(left) >> int(right)
 
 
-print(signal("a"))
+print(signal(wire))

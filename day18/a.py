@@ -4,6 +4,7 @@ with open(sys.argv[1]) as f:
     grid = [[c == "#" for c in line.strip()] for line in f if line.strip()]
 
 size = len(grid)
+steps = int(sys.argv[2]) if len(sys.argv) > 2 else 100
 
 
 def neighbors(grid, x, y):
@@ -15,7 +16,7 @@ def neighbors(grid, x, y):
     )
 
 
-for _ in range(100):
+for _ in range(steps):
     new = [[False] * size for _ in range(size)]
     for y in range(size):
         for x in range(size):
